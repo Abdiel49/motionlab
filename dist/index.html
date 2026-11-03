@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Guía interactiva para crear motion graphics y videos con IA usando Claude Code, Codex o Gemini." />
+    <title>Motion Lab — vídeo con IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Motion Lab, inicio">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>motion<span>lab</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#configura">Configura</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#herramientas">Herramientas</a>
+      </nav>
+      <a class="header-link" href="#configura">Crear mi setup <span>↗</span></a>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Guía práctica · 2026</p>
+          <h1>Vídeos que se<br /><em>mueven</em> con IA.</h1>
+          <p class="hero-text">Convierte una idea en una pieza de motion graphics: diseña el brief, anima con código y valida el render. Elige tu agente y tu sistema para ver un camino de instalación específico.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#configura">Empezar la configuración <span>↓</span></a>
+            <a class="button button-quiet" href="#proceso">Ver el flujo <span>→</span></a>
+          </div>
+          <p class="microcopy">Funciona mejor para títulos, explicadores, lanzamientos, UI animada y clips sociales.</p>
+        </div>
+        <div class="hero-art" aria-label="Previsualización abstracta de motion graphics">
+          <div class="art-grid"></div>
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="orb orb-three"></div>
+          <div class="frame-card card-a"><span>00:04</span><b>TYPE</b></div>
+          <div class="frame-card card-b"><span>FRAME 12</span><b>MOVE<br />WITH<br /><em>INTENT</em></b></div>
+          <div class="play-chip"><span class="play-icon">▶</span> preview.mp4</div>
+          <p class="art-label">Procedural motion<br />— from a clear brief</p>
+        </div>
+      </section>
+
+      <section class="principle-strip" aria-label="Principios de animación">
+        <div><span>01</span><b>Una dirección visual</b><p>Elige una estética antes de animar.</p></div>
+        <div><span>02</span><b>Una fuente de tiempo</b><p>El loop debe volver exactamente al inicio.</p></div>
+        <div><span>03</span><b>Revisa frames reales</b><p>Evalúa el render, no solo el código.</p></div>
+      </section>
+
+      <section class="setup-section" id="configura">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Configurador</p>
+          <h2>Tu entorno, sin<br />comandos ambiguos.</h2>
+          <p>Selecciona el agente que usarás y tu sistema operativo. Los pasos, rutas y el prompt de arranque se actualizan al instante.</p>
+        </div>
+
+        <div class="setup-console">
+          <div class="console-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span>motion-lab / setup</span>
+            <span class="live-status"><i></i> listo</span>
+          </div>
+          <div class="selectors">
+            <fieldset>
+              <legend>1. Agente de IA</legend>
+              <div class="choice-row" id="agent-options" role="radiogroup" aria-label="Agente de IA">
+                <button class="choice active" data-agent="claude" role="radio" aria-checked="true"><span class="agent-dot claude"></span>Claude Code</button>
+                <button class="choice" data-agent="codex" role="radio" aria-checked="false"><span class="agent-dot codex"></span>Codex</button>
+                <button class="choice" data-agent="gemini" role="radio" aria-checked="false"><span class="agent-dot gemini"></span>Gemini CLI</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Sistema operativo</legend>
+              <div class="choice-row" id="os-options" role="radiogroup" aria-label="Sistema operativo">
+                <button class="choice active" data-os="mac" role="radio" aria-checked="true">macOS</button>
+                <button class="choice" data-os="linux" role="radio" aria-checked="false">Linux</button>
+                <button class="choice" data-os="windows" role="radio" aria-checked="false">Windows</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="setup-output">
+            <div class="route-badge" id="route-badge">RUTA NATIVA</div>
+            <h3 id="setup-title">Instala Claude Video 2.0</h3>
+            <p id="setup-summary">El proyecto está diseñado para Claude Code y se instala como una skill local.</p>
+            <ol class="steps-list" id="setup-steps"></ol>
+            <div class="code-block">
+              <div class="code-header"><span id="terminal-label">Terminal</span><button class="copy-button" data-copy-target="setup-command">Copiar</button></div>
+              <pre><code id="setup-command"></code></pre>
+            </div>
+            <p class="setup-note" id="setup-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="native-note">
+        <div class="note-symbol">!</div>
+        <div>
+          <p class="eyebrow"><span></span> Compatibilidad honesta</p>
+          <h2>Claude Video 2.0 es una skill para Claude Code.</h2>
+          <p>Su flujo, galería y scripts se publicaron para Claude Code. Codex y Gemini CLI sí trabajan con skills, pero aquí se usan como una adaptación: instala o enlaza el material, revisa sus scripts y pide al agente que siga el flujo de storyboard → stills → render → revisión. No asumas que un repositorio de terceros es compatible sin inspeccionarlo.</p>
+        </div>
+        <a href="https://github.com/ItsssssJack/claude-video-2/" target="_blank" rel="noreferrer">Ver repositorio <span>↗</span></a>
+      </section>
+
+      <section class="workflow-section" id="proceso">
+        <div class="workflow-title">
+          <p class="eyebrow"><span></span> Método</p>
+          <h2>De una frase<br />a un MP4.</h2>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-card card-brief">
+            <span class="step-number">01</span>
+            <p class="card-kicker">BRIEF</p>
+            <h3>Escribe con<br />números.</h3>
+            <p>Define formato, duración, texto, audiencia, estética, assets y si el final debe conectar con el primer frame.</p>
+            <div class="brief-tags"><span>12 s</span><span>9:16</span><span>loop: no</span></div>
+          </article>
+          <article class="workflow-card card-style">
+            <span class="step-number">02</span>
+            <p class="card-kicker">DIRECCIÓN</p>
+            <h3>Elige un look<br />y respétalo.</h3>
+            <p>Parte de una referencia concreta. Claude Video 2.0 ofrece estilos de estudio y estilos de código; Three.js es una buena base para escenas WebGL propias.</p>
+            <div class="style-swatch"><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="workflow-card card-plan">
+            <span class="step-number">03</span>
+            <p class="card-kicker">STORYBOARD</p>
+            <h3>Decide cada<br />segundo.</h3>
+            <p>Separa el vídeo en planos: qué entra, qué se mueve, cuándo cambia y cuál es la jerarquía visual. Si usas clips IA, aprueba coste y plan antes de generarlos.</p>
+            <div class="timeline"><b></b><b></b><b></b><b></b><b></b></div>
+          </article>
+          <article class="workflow-card card-qa">
+            <span class="step-number">04</span>
+            <p class="card-kicker">RENDER + QA</p>
+            <h3>Mira frames,<br />no promesas.</h3>
+            <p>Aprueba stills antes del render final. Exporta MP4, comprueba ritmo y, si es loop, compara el último frame con el primero.</p>
+            <div class="qa-rows"><span>Frames</span><span>Ritmo</span><span>Loop</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="prompt-section">
+        <div class="prompt-copy">
+          <p class="eyebrow"><span></span> Prompt de producción</p>
+          <h2>Habla como<br />un director.</h2>
+          <p>El agente obtiene mejores resultados cuando recibe decisiones verificables. Copia esta plantilla y completa los corchetes.</p>
+        </div>
+        <div class="prompt-window">
+          <div class="prompt-top"><span>brief.md</span><button class="copy-button" data-copy-target="prompt-template">Copiar plantilla</button></div>
+          <pre id="prompt-template">Crea un motion graphic para [objetivo / audiencia].
+
+FORMATO: [9:16 / 16:9 / 1:1]
+DURACIÓN: [segundos]
+TEXTO EN PANTALLA: [frase exacta]
+ESTILO: [referencia visual, paleta, tipografía]
+MOVIMIENTO: [entrada, ritmo, transiciones]
+ASSETS: [logo, fotos, clips o ninguno]
+LOOP: [sí/no; describe el punto de unión]
+
+Antes de renderizar:
+1. propón storyboard con planos y tiempos;
+2. muestra 3 stills de aprobación;
+3. explica dependencias y coste de clips IA, si aplica;
+4. exporta MP4 y revisa frames del resultado.</pre>
+        </div>
+      </section>
+
+      <section class="tools-section" id="herramientas">
+        <div class="section-heading compact">
+          <p class="eyebrow"><span></span> Caja de herramientas</p>
+          <h2>Qué hace falta<br />de verdad.</h2>
+        </div>
+        <div class="tools-grid">
+          <article><span class="tool-index">A</span><h3>Agente + skill</h3><p>Claude Code es la ruta nativa. Codex y Gemini CLI pueden usar workflows de skills, pero requieren adaptación y una revisión de seguridad del repositorio.</p></article>
+          <article><span class="tool-index">B</span><h3>Node.js 22+</h3><p>Runtime para las herramientas de animación. Comprueba la versión antes de instalar el flujo.</p></article>
+          <article><span class="tool-index">C</span><h3>FFmpeg</h3><p>Motor de composición y exportación del MP4. Es la dependencia que más suele faltar en un equipo nuevo.</p></article>
+          <article><span class="tool-index">D</span><h3>Three.js / WebGL</h3><p>Útil cuando quieres una escena 3D, partículas o visuales procedurales propios en lugar de una plantilla de motion design.</p></article>
+          <article><span class="tool-index">E</span><h3>Assets legales</h3><p>Logo, fotografías, clips, fuentes y música con permisos adecuados. Revisa siempre derechos antes de publicar.</p></article>
+          <article><span class="tool-index">F</span><h3>Clave de clips IA (opcional)</h3><p>Solo si eliges generar clips externos. Guarda la clave en un archivo `.env`; nunca la pegues en el chat ni en Git.</p></article>
+        </div>
+      </section>
+
+      <section class="three-section">
+        <div class="three-visual"><div class="wire-sphere"></div><div class="axis axis-x"></div><div class="axis axis-y"></div><div class="axis axis-z"></div><span>webgl / 60fps</span></div>
+        <div>
+          <p class="eyebrow"><span></span> Ruta alternativa · Three.js</p>
+          <h2>Cuando el vídeo<br />necesita una escena.</h2>
+          <p>Usa Three.js si tu idea depende de cámara 3D, geometría, partículas o interacción. Pide al agente que construya primero una escena reproducible en navegador, mantenga una sola fuente de tiempo y capture el render con una herramienta de vídeo; no empieces por “haz algo cyberpunk”.</p>
+          <ul>
+            <li>Define cámara, duración, FPS y resolución.</li>
+            <li>Separa layout, shaders y timeline.</li>
+            <li>Renderiza una secuencia de frames antes de codificar a MP4.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="checklist-section">
+        <div><p class="eyebrow"><span></span> Antes de exportar</p><h2>Checklist de<br />un render limpio.</h2></div>
+        <div class="checklist" id="checklist">
+          <label><input type="checkbox" /><span></span> El texto se entiende sin pausar.</label>
+          <label><input type="checkbox" /><span></span> La primera y última imagen encajan si hay loop.</label>
+          <label><input type="checkbox" /><span></span> Aprobé stills antes del MP4 final.</label>
+          <label><input type="checkbox" /><span></span> Revisé el MP4 a velocidad real y en el formato destino.</label>
+          <label><input type="checkbox" /><span></span> Tengo licencia o permiso para cada asset y música.</label>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand"><span class="brand-mark"><i></i><i></i><i></i></span><span>motion<span>lab</span></span></div>
+      <p>Guía educativa para motion graphics asistidos por IA.</p>
+      <div class="sources"><a href="https://github.com/ItsssssJack/claude-video-2/" target="_blank" rel="noreferrer">Claude Video 2.0 ↗</a><a href="https://developers.openai.com/plugins/concepts/skills" target="_blank" rel="noreferrer">Skills de Codex ↗</a><a href="https://geminicli.com/docs/cli/skills/" target="_blank" rel="noreferrer">Skills de Gemini ↗</a></div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite">Copiado al portapapeles</div>
+    <script src="app.js"></script>
+  </body>
+</html>
