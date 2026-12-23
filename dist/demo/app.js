@@ -238,6 +238,9 @@ video.addEventListener("loadedmetadata", updateDuration);
 video.addEventListener("timeupdate", paintProgress);
 video.addEventListener("play", updatePlaybackButton);
 video.addEventListener("playing", startAudio);
+video.addEventListener("playing", () => {
+  window.trackMotionLabEvent?.("demo-play");
+}, { once: true });
 video.addEventListener("waiting", stopAudio);
 video.addEventListener("seeking", stopAudio);
 video.addEventListener("seeked", () => {
@@ -270,12 +273,17 @@ audioStyle.addEventListener("change", () => {
   stopAudio();
   setAudioStatus();
   if (!video.paused && !video.seeking && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) startAudio();
+  window.trackMotionLabEvent?.(`demo-audio-${audioStyle.value}`);
 });
-agentSelect.addEventListener("change", updateInstallGuide);
+agentSelect.addEventListener("change", () => {
+  updateInstallGuide();
+  window.trackMotionLabEvent?.(`demo-agent-${agentSelect.value}`);
+});
 copyPrompt.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(promptText.textContent.trim());
     copyPrompt.textContent = "Prompt copiado";
+    window.trackMotionLabEvent?.("demo-copy-prompt");
   } catch {
     copyPrompt.textContent = "Copia manualmente el prompt";
   }
