@@ -1,0 +1,56 @@
+name: Motion Lab · GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Verificar sitio estático
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verificar archivos y JavaScript
+        run: |
+          for file in dist/index.html dist/styles.css dist/demo/index.html dist/demo/styles.css dist/demo/video-motion-lab/out/final.mp4; do
+            if [ ! -s "$file" ]; then
+              echo "::error file=$file::El archivo falta o está vacío"
+              exit 1
+            fi
+          done
+          node --check dist/app.js
+          node --check dist/demo/app.js
+          node --check dist/demo/config.js
+
+  deploy:
+    name: Publicar Motion Lab
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v5
+        id: deployment
