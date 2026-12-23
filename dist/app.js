@@ -112,6 +112,7 @@ const audioData = {
 
 let activeAgent = "claude";
 let activeOS = "mac";
+let activeAudioSource = "youtube";
 
 const elements = {
   title: document.querySelector("#setup-title"),
@@ -170,6 +171,13 @@ function updateAudio(source) {
   });
 }
 
+function selectAudio(source) {
+  if (activeAudioSource === source) return;
+  activeAudioSource = source;
+  updateAudio(source);
+  window.trackMotionLabEvent?.(`select-audio-source-${source}`);
+}
+
 function selectChoice(group, value) {
   document.querySelectorAll(`${group} .choice`).forEach((button) => {
     const selected = button.dataset.agent === value || button.dataset.os === value;
@@ -180,28 +188,32 @@ function selectChoice(group, value) {
 
 document.querySelectorAll("#agent-options .choice").forEach((button) => {
   button.addEventListener("click", () => {
+    if (activeAgent === button.dataset.agent) return;
     activeAgent = button.dataset.agent;
     selectChoice("#agent-options", activeAgent);
     updateSetup();
+    window.trackMotionLabEvent?.(`select-agent-${activeAgent}`);
   });
 });
 
 document.querySelectorAll("#os-options .choice").forEach((button) => {
   button.addEventListener("click", () => {
+    if (activeOS === button.dataset.os) return;
     activeOS = button.dataset.os;
     selectChoice("#os-options", activeOS);
     updateSetup();
+    window.trackMotionLabEvent?.(`select-os-${activeOS}`);
   });
 });
 
 document.querySelectorAll(".audio-tab").forEach((tab, index, tabs) => {
-  tab.addEventListener("click", () => updateAudio(tab.dataset.audioSource));
+  tab.addEventListener("click", () => selectAudio(tab.dataset.audioSource));
   tab.addEventListener("keydown", (event) => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
     tabs[nextIndex].focus();
-    updateAudio(tabs[nextIndex].dataset.audioSource);
+    selectAudio(tabs[nextIndex].dataset.audioSource);
   });
 });
 
@@ -218,6 +230,7 @@ document.querySelectorAll(".copy-button").forEach((button) => {
     try {
       await navigator.clipboard.writeText(text);
       showToast("Copiado al portapapeles");
+      window.trackMotionLabEvent?.(`copy-${target.id}`);
     } catch {
       showToast("Selecciona y copia el texto manualmente");
     }
