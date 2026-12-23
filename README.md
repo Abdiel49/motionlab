@@ -1,25 +1,31 @@
 # Motion Lab
 
-Motion Lab es una guía interactiva en español para crear vídeos de motion graphics con Claude Code, Codex o Gemini CLI. La página ofrece instrucciones de configuración por sistema operativo, un flujo de trabajo desde el brief hasta el render, una demo de 15 segundos y una guía para elegir música y efectos.
+Motion Lab is an interactive Spanish-language guide to creating motion graphics with Claude Code, Codex, or Gemini CLI. It includes setup instructions by operating system, a workflow from brief to render, a 15-second demo, and guidance on choosing music and sound effects.
 
-## Ejecutar en local
+## Run locally
 
-Desde la raíz del repositorio, usa Python 3 para iniciar el servidor local.
+Use Python 3 to start the local server from the repository root.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Abre [la guía](http://127.0.0.1:8000/) o [la demo por separado](http://127.0.0.1:8000/demo/). El sitio usa HTML, CSS y JavaScript y se sirve directamente desde `dist/`, sin paso de compilación.
+Open [the guide](http://127.0.0.1:8000/) or [the standalone demo](http://127.0.0.1:8000/demo/). The site uses HTML, CSS, and JavaScript and serves directly from `dist/` without a build step.
 
-## Demo y producción de vídeo
+## Demo and video production
 
-- La demo reproduce [final.mp4](dist/demo/video-motion-lab/out/final.mp4) en 16:9. El MP4 dura 15 segundos y no incluye audio. El reproductor sintetiza audio con Web Audio por defecto y permite elegir efectos o usar pistas propias.
-- Para probar música o efectos propios, coloca los archivos en [`dist/assets/audio/`](dist/assets/audio/README.md), configura las rutas en [`dist/demo/config.js`](dist/demo/config.js) y registra la autoría, la fuente y la licencia en [`credits.json`](dist/assets/audio/credits.json).
-- Para crear una pieza nueva, empieza por la [guía de producción](dist/demo/GUIA-INICIO-VIDEO.md). El flujo usa Node.js 22+, Python 3, FFmpeg, ffprobe y HyperFrames para pasar de un storyboard a una composición HTML/GSAP y exportarla como MP4. Puedes consultar el [storyboard del ejemplo](dist/demo/video-motion-lab/storyboard.md) y su [composición](dist/demo/video-motion-lab/proj/index.html).
+- The demo plays [final.mp4](dist/demo/video-motion-lab/out/final.mp4) in 16:9. The MP4 is 15 seconds long and has no audio track. The player generates audio with the Web Audio API by default and lets you choose sound effects or use your own tracks.
+- To try your own music or sound effects, place the files in [`dist/assets/audio/`](dist/assets/audio/README.md), set their paths in [`dist/demo/config.js`](dist/demo/config.js), and record the creator, source, and license in [`credits.json`](dist/assets/audio/credits.json).
+- To create a new video, start with the [production guide](dist/demo/GUIA-INICIO-VIDEO.md). The workflow uses Node.js 22+, Python 3, FFmpeg, ffprobe, and HyperFrames to turn a storyboard into an HTML/GSAP composition and export it as an MP4. See the sample [storyboard](dist/demo/video-motion-lab/storyboard.md) and [composition](dist/demo/video-motion-lab/proj/index.html).
 
-La copia local de la skill en `dist/demo/.agents/skills/claude-video-2/` se gestiona por separado del repositorio principal. Si partes de un clon limpio y quieres producir vídeos, consulta el [repositorio de Claude Video 2.0](https://github.com/ItsssssJack/claude-video-2/). La guía web y la demo se pueden abrir directamente con los archivos versionados.
+This repository includes the video skill in `dist/demo/.agents/skills/claude-video-2/`. For upstream documentation, see the [Claude Video 2.0 repository](https://github.com/ItsssssJack/claude-video-2/). You can open the web guide and demo directly from the tracked files.
 
-## Alojamiento
+## Hosting
 
-Para publicar la guía en un proveedor estático, usa `dist/` como raíz pública. La configuración de alojamiento de OpenAI que figuraba en `.openai/hosting.json` asociaba el sitio a un proyecto mediante `project_id` y apuntaba a `dist/` mediante `static.directory`.
+### GitHub Pages
+
+Under **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Then push the deployment workflow at `.github/workflows/pages.yml` to `main`, or run it from **Actions → Motion Lab · GitHub Pages** if the workflow is already on that branch.
+
+The workflow checks the guide, demo, and MP4 files on pull requests. When `main` is updated, it checks the files again and publishes `dist/`. The site is titled **Motion Lab**, and the `motionlab` repository name determines the `/motionlab/` URL path.
+
+For any static hosting provider, use `dist/` as the public root. The former OpenAI hosting configuration in `.openai/hosting.json` associated the site with a project through `project_id` and pointed to `dist/` through `static.directory`.
