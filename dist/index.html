@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Guía interactiva para crear motion graphics y videos con IA usando Claude Code, Codex o Gemini." />
     <title>Motion Lab — vídeo con IA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +20,8 @@
       <nav aria-label="Navegación principal">
         <a href="#configura">Configura</a>
         <a href="#proceso">Proceso</a>
+        <a href="#demo">Demo</a>
+        <a href="#audio">Audio</a>
         <a href="#herramientas">Herramientas</a>
       </nav>
       <a class="header-link" href="#configura">Crear mi setup <span>↗</span></a>
@@ -171,6 +173,52 @@ Antes de renderizar:
 2. muestra 3 stills de aprobación;
 3. explica dependencias y coste de clips IA, si aplica;
 4. exporta MP4 y revisa frames del resultado.</pre>
+        </div>
+      </section>
+
+      <section class="demo-section" id="demo">
+        <div class="demo-heading">
+          <p class="eyebrow"><span></span> Demo funcional</p>
+          <h2>Prueba una pieza<br />antes de renderizar.</h2>
+          <p>Esta demo reproduce una animación de 15 segundos con audio generado localmente por el navegador. Es funcional sin descargas externas y puede reemplazarse por música o SFX aprobados en <code>assets/audio/</code>.</p>
+          <div class="demo-links"><a href="demo/index.html" target="_blank" rel="noreferrer">Abrir demo en otra pestaña ↗</a><a href="assets/audio/README.md" target="_blank">Configurar audio local ↗</a></div>
+        </div>
+        <div class="demo-embed-wrap">
+          <iframe class="demo-embed" src="demo/index.html" title="Demo de motion graphics con reproductor" loading="lazy" allow="autoplay"></iframe>
+        </div>
+      </section>
+
+      <section class="audio-section" id="audio">
+        <div class="audio-heading">
+          <p class="eyebrow"><span></span> Música + efectos</p>
+          <h2>El sonido también<br />cuenta la historia.</h2>
+          <p>Escoge una fuente y consulta cómo buscar, qué licencia revisar y cómo organizar el archivo dentro de tu proyecto. No copies enlaces sin guardar su licencia.</p>
+        </div>
+        <div class="audio-lab">
+          <div class="audio-tabs" role="tablist" aria-label="Recursos de audio">
+            <button class="audio-tab active" role="tab" id="audio-tab-youtube" aria-selected="true" aria-controls="audio-panel" data-audio-source="youtube">YouTube Library</button>
+            <button class="audio-tab" role="tab" id="audio-tab-mixkit" aria-selected="false" aria-controls="audio-panel" data-audio-source="mixkit">Mixkit</button>
+            <button class="audio-tab" role="tab" id="audio-tab-pixabay" aria-selected="false" aria-controls="audio-panel" data-audio-source="pixabay">Pixabay</button>
+            <button class="audio-tab" role="tab" id="audio-tab-freesound" aria-selected="false" aria-controls="audio-panel" data-audio-source="freesound">Freesound</button>
+            <button class="audio-tab" role="tab" id="audio-tab-local" aria-selected="false" aria-controls="audio-panel" data-audio-source="local">Archivos locales</button>
+          </div>
+          <article class="audio-panel" id="audio-panel" role="tabpanel" aria-labelledby="audio-tab-youtube" tabindex="0">
+            <div class="audio-panel-top">
+              <span class="audio-source-mark" id="audio-source-mark">YT</span>
+              <div><p class="audio-label" id="audio-label">MÚSICA Y SFX SEGUROS PARA YOUTUBE</p><h3 id="audio-title">YouTube Audio Library</h3></div>
+              <a id="audio-link" href="https://support.google.com/youtube/answer/3376882" target="_blank" rel="noreferrer">Abrir recurso ↗</a>
+            </div>
+            <div class="audio-guides">
+              <div><span>01 · USA</span><p id="audio-use"></p></div>
+              <div><span>02 · CONFIGURA</span><p id="audio-configure"></p></div>
+              <div><span>03 · IMPLEMENTA</span><p id="audio-implement"></p></div>
+            </div>
+            <div class="audio-code">
+              <div class="code-header"><span id="audio-code-label">Estructura recomendada</span><button class="copy-button" data-copy-target="audio-command">Copiar</button></div>
+              <pre><code id="audio-command"></code></pre>
+            </div>
+            <p class="audio-note" id="audio-note"></p>
+          </article>
         </div>
       </section>
 

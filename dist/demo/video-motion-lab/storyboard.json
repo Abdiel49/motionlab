@@ -1,0 +1,12 @@
+{
+  "title": "Motion Lab — one guide for any agent",
+  "format": "16:9 / 1280x720",
+  "seconds": 15,
+  "shots": [
+    {"time":"0.0-2.2","graphic":"Four editorial word cards land in a 2×2 grid; violet packet activates ONE GUIDE.","asset":{"kind":"code"}},
+    {"time":"2.2-5.0","graphic":"Route opens into the extracted guide's setup console: Claude Code, Codex and Gemini CLI chips illuminate in sequence.","asset":{"kind":"code"}},
+    {"time":"5.0-7.5","graphic":"A rounded wire carries the packet into the source page's audio selector; generated browser sketch is the active source.","asset":{"kind":"code"}},
+    {"time":"7.5-10.5","graphic":"Grid expands, elastic circles collide and UI cards snap through beat-led diagram transitions.","asset":{"kind":"code"}},
+    {"time":"10.5-15.0","graphic":"The system resolves into a clean MOTION LAB brand lockup with dependency chips; final 0.5 seconds holds.","asset":{"kind":"code"}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "role": "music | sfx | both",
+  "project": "Motion Lab product intro",
+  "duration_seconds": 15,
+  "cut_points_seconds": [0, 2.2, 5, 7.5, 10.5, 15],
+  "direction": ["garage-tech", "editorial", "energetic", "instrumental"],
+  "bpm_range": [115, 130],
+  "avoid": ["recognisable melodies", "artist imitation", "vocals"],
+  "publish_context": "commercial | personal | unknown",
+  "accepted_licenses": ["CC0", "CC BY", "provider licence after review"],
+  "result_limit": 3,
+  "required_result_fields": ["title", "author", "duration", "licence", "source_url", "why_it_fits"]
+}

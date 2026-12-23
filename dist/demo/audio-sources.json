@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "purpose": "Discovery only. An agent may propose results but never downloads or uses audio without approval.",
+  "providers": [
+    {
+      "id": "youtube-audio-library",
+      "name": "YouTube Audio Library",
+      "mode": "manual-review",
+      "url": "https://studio.youtube.com/",
+      "license_url": "https://support.google.com/youtube/answer/3376882",
+      "agent_instruction": "Suggest a search phrase and ask the person to verify the track's attribution setting in YouTube Studio."
+    },
+    {
+      "id": "pixabay",
+      "name": "Pixabay Music & Sound Effects",
+      "mode": "manual-review",
+      "url": "https://pixabay.com/music/",
+      "license_url": "https://pixabay.com/service/license-summary/",
+      "agent_instruction": "Use the web catalogue only. Pixabay's documented API is for images and video, so do not claim that an audio search API is available."
+    },
+    {
+      "id": "mixkit",
+      "name": "Mixkit",
+      "mode": "manual-review",
+      "url": "https://mixkit.co/free-stock-music/",
+      "license_url": "https://mixkit.co/license/",
+      "agent_instruction": "Check the licence that applies to the exact music or SFX item before proposing it."
+    },
+    {
+      "id": "freesound",
+      "name": "Freesound",
+      "mode": "metadata-api-optional",
+      "url": "https://freesound.org/",
+      "api_url": "https://freesound.org/apiv2/search/",
+      "api_key_env": "FREESOUND_API_KEY",
+      "license_url": "https://freesound.org/help/faq/",
+      "agent_instruction": "With an existing environment key, retrieve metadata only: name, username, license, duration, previews and webpage URL. Prefer CC0 or CC BY for commercial candidates; never use CC BY-NC for commercial work."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "historyId": "a3934837-1703-4ab0-9832-ebd85247f711",
+  "currentRevision": "8f018905-641e-4cb1-8b40-4b092bbef102",
+  "pendingChanges": false,
+  "files": {
+    "STYLE.md": {
+      "hash": "32c28367c53c36adfbcef87f34f147cbe3a5a2ed8275871d0ace53b113084433",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/32/32c28367c53c36adfbcef87f34f147cbe3a5a2ed8275871d0ace53b113084433"
+    },
+    "hyperframes.json": {
+      "hash": "9d8022339f0f5d9b325f5408a9d5ef5a63dfae4a3bf68abfaa243d718e54a4e9",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/9d/9d8022339f0f5d9b325f5408a9d5ef5a63dfae4a3bf68abfaa243d718e54a4e9"
+    },
+    "index.html": {
+      "hash": "63a4e6c5714423afaa514d7f236b652b90ab82ba66aa95b238e18725b0a90180",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/63/63a4e6c5714423afaa514d7f236b652b90ab82ba66aa95b238e18725b0a90180"
+    },
+    "meta.json": {
+      "hash": "030e539a59e884fa12cf3aaa4910b38fc65e90036cccb088cb6154ccb8eabc33",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/03/030e539a59e884fa12cf3aaa4910b38fc65e90036cccb088cb6154ccb8eabc33"
+    },
+    "stills/contact-sheet.jpg": {
+      "hash": "794e75f062e6c91453081c3b81d4016cb79de4861e08826936c9f1fa4ce82044",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/79/794e75f062e6c91453081c3b81d4016cb79de4861e08826936c9f1fa4ce82044"
+    },
+    "stills/frame-00-at-1.2s.jpg": {
+      "hash": "2eff758ef2c7587ca7755810acfe1aebf24c21363566d762ad1fe63e41d40a79",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/2e/2eff758ef2c7587ca7755810acfe1aebf24c21363566d762ad1fe63e41d40a79"
+    },
+    "stills/frame-00-at-1.2s.png": {
+      "hash": "5067065ab7e9da0daf19bf8c4dcd8a4be049843e28340490ee0e53b42ba7e9a2",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/50/5067065ab7e9da0daf19bf8c4dcd8a4be049843e28340490ee0e53b42ba7e9a2"
+    },
+    "stills/frame-01-at-4s.jpg": {
+      "hash": "c4200dbfa37a5481491b4e8d7fec7083a6759deb0d37cb7b7e6309f5ff1bb6fc",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/c4/c4200dbfa37a5481491b4e8d7fec7083a6759deb0d37cb7b7e6309f5ff1bb6fc"
+    },
+    "stills/frame-01-at-4s.png": {
+      "hash": "bc12b5b9e6c541af268b6236700d25b7e1ed275b59d27bf35b571bd37bd55287",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/bc/bc12b5b9e6c541af268b6236700d25b7e1ed275b59d27bf35b571bd37bd55287"
+    },
+    "stills/frame-02-at-11.2s.jpg": {
+      "hash": "27fb85b074935039a9580b800dc743320f87c89ac7a5709527735a6221741306",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/27/27fb85b074935039a9580b800dc743320f87c89ac7a5709527735a6221741306"
+    },
+    "stills/frame-02-at-11.2s.png": {
+      "hash": "344c2d70d4c47cea20bc3f638ffba09a38c8e5f1af94c67b7d7fd7fae4514bb3",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/34/344c2d70d4c47cea20bc3f638ffba09a38c8e5f1af94c67b7d7fd7fae4514bb3"
+    },
+    "stills/peek.jpg": {
+      "hash": "818c564317c8bb12766b1eaf3a235fed625d52389e8dd28dbedbb1548eb18112",
+      "content": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/81/818c564317c8bb12766b1eaf3a235fed625d52389e8dd28dbedbb1548eb18112"
+    }
+  },
+  "revisions": {
+    "655ccb4b-a660-4745-8e89-b81799cf6aaf": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793718631758,
+      "endedAt": 1793718631789,
+      "files": {
+        "stills/contact-sheet.jpg": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/79/794e75f062e6c91453081c3b81d4016cb79de4861e08826936c9f1fa4ce82044"
+        },
+        "stills/frame-00-at-1.2s.jpg": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/2e/2eff758ef2c7587ca7755810acfe1aebf24c21363566d762ad1fe63e41d40a79"
+        },
+        "stills/frame-00-at-1.2s.png": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/50/5067065ab7e9da0daf19bf8c4dcd8a4be049843e28340490ee0e53b42ba7e9a2"
+        },
+        "stills/frame-01-at-4s.jpg": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/c4/c4200dbfa37a5481491b4e8d7fec7083a6759deb0d37cb7b7e6309f5ff1bb6fc"
+        },
+        "stills/frame-01-at-4s.png": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/bc/bc12b5b9e6c541af268b6236700d25b7e1ed275b59d27bf35b571bd37bd55287"
+        },
+        "stills/frame-02-at-11.2s.jpg": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/27/27fb85b074935039a9580b800dc743320f87c89ac7a5709527735a6221741306"
+        },
+        "stills/frame-02-at-11.2s.png": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/34/344c2d70d4c47cea20bc3f638ffba09a38c8e5f1af94c67b7d7fd7fae4514bb3"
+        },
+        "stills/peek.jpg": {
+          "before": null,
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/81/818c564317c8bb12766b1eaf3a235fed625d52389e8dd28dbedbb1548eb18112"
+        }
+      }
+    },
+    "da2e391b-0f9d-439c-a40c-b192c59d3186": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793718758387,
+      "endedAt": 1793718758387,
+      "files": {
+        "index.html": {
+          "before": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/c9/c9d8f2004095d82b0aae1a9bfc4166335b6ad4e51229b005681d923d6153d99f",
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/95/95bf3656f3e0ad286242fc4123144ce414cadc9800100f07b875ecc2b9a2cd61"
+        }
+      }
+    },
+    "8f018905-641e-4cb1-8b40-4b092bbef102": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793718825184,
+      "endedAt": 1793718825184,
+      "files": {
+        "index.html": {
+          "before": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/95/95bf3656f3e0ad286242fc4123144ce414cadc9800100f07b875ecc2b9a2cd61",
+          "after": "/Users/smog/.cache/hyperframes/history/a3934837-1703-4ab0-9832-ebd85247f711/blobs/63/63a4e6c5714423afaa514d7f236b652b90ab82ba66aa95b238e18725b0a90180"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "f227de61-d9ac-47a7-acbb-3f8990a9d85f-2"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "f227de61-d9ac-47a7-acbb-3f8990a9d85f-0",
+        "image": "/Users/smog/projects/ia-projects/herdr-app/video-ai-guide/dist/demo/video-motion-lab/proj/stills/frame-00-at-1.2s.png",
+        "time": 1.2,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793718164390,
+        "contentHash": "5067065ab7e9da0daf19bf8c4dcd8a4be049843e28340490ee0e53b42ba7e9a2",
+        "revision": null,
+        "inputFingerprint": "b461d82f317d8dc1234db95fa6349923f727f63bc30f4aac8ae725c22a81d341",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "f227de61-d9ac-47a7-acbb-3f8990a9d85f-1",
+        "image": "/Users/smog/projects/ia-projects/herdr-app/video-ai-guide/dist/demo/video-motion-lab/proj/stills/frame-01-at-4s.png",
+        "time": 4,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793718164390,
+        "contentHash": "bc12b5b9e6c541af268b6236700d25b7e1ed275b59d27bf35b571bd37bd55287",
+        "revision": null,
+        "inputFingerprint": "b461d82f317d8dc1234db95fa6349923f727f63bc30f4aac8ae725c22a81d341",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "f227de61-d9ac-47a7-acbb-3f8990a9d85f-2",
+        "image": "/Users/smog/projects/ia-projects/herdr-app/video-ai-guide/dist/demo/video-motion-lab/proj/stills/frame-02-at-11.2s.png",
+        "time": 11.2,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1793718164390,
+        "contentHash": "344c2d70d4c47cea20bc3f638ffba09a38c8e5f1af94c67b7d7fd7fae4514bb3",
+        "revision": null,
+        "inputFingerprint": "b461d82f317d8dc1234db95fa6349923f727f63bc30f4aac8ae725c22a81d341",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "872664fc-f5a9-4056-88da-9c7c5b0bb28e",
+      "completedAt": 1793718922147,
+      "output": "/Users/smog/projects/ia-projects/herdr-app/video-ai-guide/dist/demo/video-motion-lab/out/final.mp4",
+      "status": "completed",
+      "revision": "8f018905-641e-4cb1-8b40-4b092bbef102"
+    },
+    "retainedRevisions": [
+      "8f018905-641e-4cb1-8b40-4b092bbef102",
+      "da2e391b-0f9d-439c-a40c-b192c59d3186"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

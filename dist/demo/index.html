@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Demo local de motion graphics con reproductor de audio." />
+    <title>Motion Lab — Demo local</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="demo-shell">
+      <header>
+        <span class="project-label"><i></i> motion-lab / demo-01</span>
+        <span class="duration">15.0s · 16:9</span>
+      </header>
+      <section class="stage" aria-label="Previsualización de motion graphic">
+        <video id="demo-video" width="1280" height="720" preload="metadata" playsinline muted
+          src="video-motion-lab/out/final.mp4" aria-label="Motion Lab, demostración de motion graphics"></video>
+      </section>
+      <section class="controls" aria-label="Controles de reproducción">
+        <button class="play-button" id="play-button" type="button" aria-pressed="false" aria-controls="demo-video"><span class="play-symbol" aria-hidden="true">▶</span><span class="play-label">Reproducir demo</span></button>
+        <div class="timeline-wrap">
+          <div class="time-row"><span id="current-time">00:00</span><span id="total-time">00:15</span></div>
+          <input id="timeline" type="range" min="0" max="15" step="0.01" value="0" aria-label="Posición de reproducción" disabled />
+        </div>
+        <button class="sound-button" id="sound-button" type="button" aria-pressed="true" aria-label="Silenciar audio">♪</button>
+        <label class="audio-picker">Audio
+          <select id="audio-style" aria-label="Estilo de audio de la demo">
+            <option value="rock">Rock tech original</option>
+            <option value="local">Pista local configurada</option>
+            <option value="sfx">Solo golpes y efectos</option>
+          </select>
+        </label>
+        <p class="playback-error" id="playback-error" role="status" hidden></p>
+      </section>
+      <details class="prompt-panel" open>
+        <summary><span>Prompt usado en esta demo</span><span class="summary-action">Mostrar / ocultar</span></summary>
+        <div class="prompt-content">
+          <p>Este brief está preparado para Claude Code, Codex, Gemini CLI u otro agente que pueda trabajar con archivos, comandos y una timeline.</p>
+          <pre id="demo-prompt">Crea un motion graphic para presentar Motion Lab, una guía para personas que quieren crear vídeos y animaciones con IA usando Claude Code, Codex, Gemini CLI u otros agentes.
+
+FORMATO: 16:9, 1920×1080.
+DURACIÓN: 15 segundos.
+TEXTO EN PANTALLA: “ONE GUIDE. ANY AGENT. YOUR SOUND. MAKE IT MOVE.”
+ESTILO: póster editorial de tecnología; fondo carbón, acentos violeta, lima ácido y coral; tipografía sans geométrica pesada; estética de intro de producto con energía de rock/garage tecnológico original, sin copiar melodías ni identidades de terceros.
+MOVIMIENTO: entrada rápida de tarjetas tipográficas, círculos elásticos, cortes al beat, transiciones de grid y cierre limpio sobre la marca Motion Lab.
+ASSETS: interfaz de la guía, gráficos abstractos propios, logo tipográfico, y audio elegido por la persona desde assets/audio/music o assets/audio/sfx. Ofrece selector para usar música local, SFX locales o un boceto de audio original generado en navegador.
+LOOP: no; final sostenido de 0.5 s para leer el CTA.
+
+COMPATIBILIDAD: presenta la ruta de instalación de la skill y las dependencias Node.js 22+, FFmpeg y Git. Indica qué pasos son nativos de Claude Code y cuáles requieren adaptación o revisión en Codex, Gemini CLI y otros agentes.
+
+Antes de renderizar:
+1. propón storyboard con planos y tiempos;
+2. muestra 3 stills de aprobación;
+3. explica dependencias y coste de clips IA, si aplica;
+4. exporta MP4 y revisa frames del resultado.</pre>
+          <button class="copy-prompt" id="copy-prompt" type="button">Copiar prompt</button>
+        </div>
+      </details>
+      <details class="source-panel">
+        <summary><span>Buscar audio con un agente</span><span class="summary-action">Ver fuentes</span></summary>
+        <div class="source-content">
+          <p>El agente propone recursos; tú confirmas la descarga y la licencia. No se descarga nada automáticamente.</p>
+          <ul>
+            <li><a href="https://studio.youtube.com/" target="_blank" rel="noreferrer">YouTube Audio Library</a> · revisión y descarga manual.</li>
+            <li><a href="https://pixabay.com/music/" target="_blank" rel="noreferrer">Pixabay Music &amp; SFX</a> · revisión y descarga manual.</li>
+            <li><a href="https://mixkit.co/free-stock-music/" target="_blank" rel="noreferrer">Mixkit</a> · música y SFX con licencia por recurso.</li>
+            <li><a href="https://freesound.org/" target="_blank" rel="noreferrer">Freesound</a> · búsqueda opcional por API de metadatos; filtra CC0 o CC BY.</li>
+          </ul>
+          <p>Completa <code>audio-search-brief.example.json</code> y pídele al agente tres opciones con título, autor, licencia, URL y motivo de encaje.</p>
+        </div>
+      </details>
+      <details class="skill-panel">
+        <summary><span>Instalar o adaptar la skill</span><span class="summary-action">Abrir guía</span></summary>
+        <div class="skill-content">
+          <label>Agente
+            <select id="agent-select" aria-label="Agente para el comando de instalación">
+              <option value="claude">Claude Code · ruta nativa</option>
+              <option value="codex">Codex · adaptación local</option>
+              <option value="gemini">Gemini CLI · skill remota</option>
+              <option value="other">Otro agente · workflow manual</option>
+            </select>
+          </label>
+          <pre><code id="install-command"></code></pre>
+          <p id="install-note"></p>
+        </div>
+      </details>
+      <footer>
+        <p><b>Audio actual:</b> <span id="audio-status">rock tech original sintetizado localmente</span></p>
+        <p>Para usar una pista propia, edita <code>demo/config.js</code> y coloca el archivo en <code>assets/audio/</code>.</p>
+      </footer>
+    </main>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
